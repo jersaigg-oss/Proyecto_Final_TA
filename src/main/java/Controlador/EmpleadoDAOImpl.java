@@ -4,7 +4,7 @@ import modelo.Empleado;
 import java.sql.*;
 import java.util.*;
 
-public class EmpleadoDAOImpl implements controlador.EmpleadoDAO {
+public class EmpleadoDAOImpl implements EmpleadoDAO {
     private final Connection conn;
     public EmpleadoDAOImpl() { conn = ConexionBD.getInstance().getConnection(); }
 
@@ -21,3 +21,4 @@ public class EmpleadoDAOImpl implements controlador.EmpleadoDAO {
             ps.executeUpdate();
         }//try
     }//alta
+}

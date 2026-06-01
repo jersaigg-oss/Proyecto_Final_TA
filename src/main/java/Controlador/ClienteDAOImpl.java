@@ -4,7 +4,7 @@ import modelo.Cliente;
 import java.sql.*;
 import java.util.*;
 
-public class ClienteDAOImpl implements controlador.ClienteDAOImpl {
+public class ClienteDAOImpl implements ClienteDAO {
     private final Connection conn;
     public ClienteDAOImpl() { conn = ConexionBD.getInstance().getConnection(); }
 
