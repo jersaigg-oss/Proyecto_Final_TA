@@ -1,4 +1,4 @@
 package Controlador;
 
-public class SucursalDAO {
+public interface SucursalDAO {
 }

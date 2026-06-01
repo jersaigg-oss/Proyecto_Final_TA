@@ -1,4 +1,4 @@
 package Controlador;
 
-public class PeliculaDAO {
+public interface PeliculaDAO {
 }

@@ -1,4 +1,4 @@
 package Controlador;
 
-public class VideoDAO {
+public interface VideoDAO {
 }
