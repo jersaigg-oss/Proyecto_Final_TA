@@ -1,4 +1,4 @@
-package conexionBD;
+package Conexion;
 
 import java.sql.*;
 

@@ -1,16 +1,16 @@
-package controlador;
-import conexionBD.ConexionBD;
+package Controlador;
+import Conexion.ConexionBD;
 import modelo.Pelicula;
 import java.sql.*;
 import java.util.*;
 
-public class PeliculaDAOImpl implements controlador.PeliculaDAO {
+public class PeliculaDAOImpl implements PeliculaDAO {
     private final Connection conn;
     public PeliculaDAOImpl() { conn = ConexionBD.getInstance().getConnection(); }
 
     @Override
     public void alta(Pelicula p) throws SQLException {
-        String sql = "INSERT INTO Pelicula (numeroCatalogo, titulo, categoria, alquilerDiario, costo, director, actoresPrincipales) VALUES (?,?,?,?,?,?,?)";
+        String sql = "INSERT INTO pelicula (numeroCatalogo, titulo, categoria, alquilerDiario, costo, director, actoresPrincipales) VALUES (?,?,?,?,?,?,?)";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, p.getNumeroCatalogo());
             ps.setString(2, p.getTitulo());
@@ -25,7 +25,7 @@ public class PeliculaDAOImpl implements controlador.PeliculaDAO {
 
     @Override
     public void baja(String id) throws SQLException {
-        String sql = "DELETE FROM Pelicula WHERE numeroCatalogo = ?";
+        String sql = "DELETE FROM pelicula WHERE numeroCatalogo = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, id);
             ps.executeUpdate();
@@ -34,7 +34,7 @@ public class PeliculaDAOImpl implements controlador.PeliculaDAO {
 
     @Override
     public void cambio(Pelicula p) throws SQLException {
-        String sql = "UPDATE Pelicula SET titulo=?, categoria=?, alquilerDiario=?, costo=?, director=?, actoresPrincipales=? WHERE numeroCatalogo=?";
+        String sql = "UPDATE pelicula SET titulo=?, categoria=?, alquilerDiario=?, costo=?, director=?, actoresPrincipales=? WHERE numeroCatalogo=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, p.getTitulo());
             ps.setString(2, p.getCategoria());
@@ -49,7 +49,7 @@ public class PeliculaDAOImpl implements controlador.PeliculaDAO {
 
     @Override
     public Pelicula consulta(String id) throws SQLException {
-        String sql = "SELECT * FROM Pelicula WHERE numeroCatalogo = ?";
+        String sql = "SELECT * FROM pelicula WHERE numeroCatalogo = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, id);
             ResultSet rs = ps.executeQuery();
@@ -61,7 +61,7 @@ public class PeliculaDAOImpl implements controlador.PeliculaDAO {
     @Override
     public List<Pelicula> consultaTodos() throws SQLException {
         List<Pelicula> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Pelicula";
+        String sql = "SELECT * FROM pelicula";
         try (PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) lista.add(mapear(rs));

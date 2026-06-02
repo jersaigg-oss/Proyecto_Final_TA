@@ -1,7 +1,7 @@
 package vista;
 
-import controlador.ClienteDAO;
-import controlador.ClienteDAOImpl;
+import Controlador.ClienteDAO;
+import Controlador.ClienteDAOImpl;
 import modelo.Cliente;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

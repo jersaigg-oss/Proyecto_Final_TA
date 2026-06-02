@@ -1,16 +1,16 @@
-package controlador;
-import conexionBD.ConexionBD;
+package Controlador;
+import Conexion.ConexionBD;
 import modelo.Video;
 import java.sql.*;
 import java.util.*;
 
-public class VideoDAOImpl implements controlador.VideoDAO {
+public class VideoDAOImpl implements VideoDAO {
     private final Connection conn;
     public VideoDAOImpl() { conn = ConexionBD.getInstance().getConnection(); }
 
     @Override
     public void alta(Video v) throws SQLException {
-        String sql = "INSERT INTO Video (numeroVideo, numeroCatalogo, idSucursal, estado) VALUES (?,?,?,?)";
+        String sql = "INSERT INTO video (numeroVideo, numeroCatalogo, idSucursal, estado) VALUES (?,?,?,?)";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, v.getNumeroVideo());
             ps.setString(2, v.getNumeroCatalogo());
@@ -22,7 +22,7 @@ public class VideoDAOImpl implements controlador.VideoDAO {
 
     @Override
     public void baja(String id) throws SQLException {
-        String sql = "DELETE FROM Video WHERE numeroVideo = ?";
+        String sql = "DELETE FROM video WHERE numeroVideo = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, id);
             ps.executeUpdate();
@@ -31,7 +31,7 @@ public class VideoDAOImpl implements controlador.VideoDAO {
 
     @Override
     public void cambio(Video v) throws SQLException {
-        String sql = "UPDATE Video SET numeroCatalogo=?, idSucursal=?, estado=? WHERE numeroVideo=?";
+        String sql = "UPDATE video SET numeroCatalogo=?, idSucursal=?, estado=? WHERE numeroVideo=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, v.getNumeroCatalogo());
             ps.setString(2, v.getIdSucursal());
@@ -43,7 +43,7 @@ public class VideoDAOImpl implements controlador.VideoDAO {
 
     @Override
     public Video consulta(String id) throws SQLException {
-        String sql = "SELECT * FROM Video WHERE numeroVideo = ?";
+        String sql = "SELECT * FROM video WHERE numeroVideo = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, id);
             ResultSet rs = ps.executeQuery();
@@ -55,7 +55,7 @@ public class VideoDAOImpl implements controlador.VideoDAO {
     @Override
     public List<Video> consultaTodos() throws SQLException {
         List<Video> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Video";
+        String sql = "SELECT * FROM video";
         try (PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) lista.add(mapear(rs));

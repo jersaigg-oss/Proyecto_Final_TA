@@ -1,4 +1,4 @@
-package controlador;
+package Controlador;
 import modelo.Cliente;
 import java.sql.SQLException;
 import java.util.List;

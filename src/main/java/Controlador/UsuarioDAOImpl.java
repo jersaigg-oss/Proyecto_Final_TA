@@ -1,13 +1,13 @@
-package controlador;
+package Controlador;
 
-import conexionBD.ConexionBD;
+import Conexion.ConexionBD;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class UsuarioDAOImpl implements controlador.UsuarioDAO {
+public class UsuarioDAOImpl implements UsuarioDAO {
     private final ConexionBD dbConnection;
 
     public UsuarioDAOImpl() {
@@ -22,7 +22,7 @@ public class UsuarioDAOImpl implements controlador.UsuarioDAO {
 
         try{
             conn = dbConnection.getConnection();
-            String query =  "SELECT * FROM Usuarios WHERE usuario = ? AND password = ?";
+            String query = "SELECT * FROM usuario WHERE idUsuario = ? AND password = ?";
             stmt = conn.prepareStatement(query);
             stmt.setString(1, usuario);
             stmt.setString(2, password);

@@ -1,5 +1,5 @@
-package controlador;
-import conexionBD.ConexionBD;
+package Controlador;
+import Conexion.ConexionBD;
 import modelo.Sucursal;
 import java.sql.*;
 import java.util.*;
@@ -10,7 +10,7 @@ public class SucursalDAOImpl implements SucursalDAO {
 
     @Override
     public void alta(Sucursal s) throws SQLException {
-        String sql = "INSERT INTO Sucursal (idSucursal, calle, ciudad, estado, codigoPostal, telefono) VALUES (?,?,?,?,?,?)";
+        String sql = "INSERT INTO sucursal (idSucursal, calle, ciudad, estado, codigoPostal, telefono) VALUES (?,?,?,?,?,?)";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, s.getIdSucursal());
             ps.setString(2, s.getCalle());
@@ -24,7 +24,7 @@ public class SucursalDAOImpl implements SucursalDAO {
 
     @Override
     public void baja(String id) throws SQLException {
-        String sql = "DELETE FROM Sucursal WHERE idSucursal = ?";
+        String sql = "DELETE FROM sucursal WHERE idSucursal = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, id);
             ps.executeUpdate();
@@ -33,7 +33,7 @@ public class SucursalDAOImpl implements SucursalDAO {
 
     @Override
     public void cambio(Sucursal s) throws SQLException {
-        String sql = "UPDATE Sucursal SET calle=?, ciudad=?, estado=?, codigoPostal=?, telefono=? WHERE idSucursal=?";
+        String sql = "UPDATE sucursal SET calle=?, ciudad=?, estado=?, codigoPostal=?, telefono=? WHERE idSucursal=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, s.getCalle());
             ps.setString(2, s.getCiudad());
@@ -47,7 +47,7 @@ public class SucursalDAOImpl implements SucursalDAO {
 
     @Override
     public Sucursal consulta(String id) throws SQLException {
-        String sql = "SELECT * FROM Sucursal WHERE idSucursal = ?";
+        String sql = "SELECT * FROM sucursal WHERE idSucursal = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, id);
             ResultSet rs = ps.executeQuery();
@@ -59,7 +59,7 @@ public class SucursalDAOImpl implements SucursalDAO {
     @Override
     public List<Sucursal> consultaTodos() throws SQLException {
         List<Sucursal> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Sucursal";
+        String sql = "SELECT * FROM sucursal";
         try (PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) lista.add(mapear(rs));

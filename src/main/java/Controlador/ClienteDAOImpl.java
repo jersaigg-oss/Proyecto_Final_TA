@@ -1,5 +1,5 @@
-package controlador;
-import conexionBD.ConexionBD;
+package Controlador;
+import Conexion.ConexionBD;
 import modelo.Cliente;
 import java.sql.*;
 import java.util.*;
@@ -10,7 +10,7 @@ public class ClienteDAOImpl implements ClienteDAO {
 
     @Override
     public void alta(Cliente c) throws SQLException {
-        String sql = "INSERT INTO Cliente (idCliente, nombre, apellido, calle, ciudad, estado, codigoPostal, fechaRegistro, idSucursal) VALUES (?,?,?,?,?,?,?,?,?)";
+        String sql = "INSERT INTO cliente (idCliente, nombre, apellido, calle, ciudad, estado, codigoPostal, fechaRegistro, idSucursal) VALUES (?,?,?,?,?,?,?,?,?)";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, c.getIdCliente());
             ps.setString(2, c.getNombre());
@@ -19,7 +19,7 @@ public class ClienteDAOImpl implements ClienteDAO {
             ps.setString(5, c.getCiudad());
             ps.setString(6, c.getEstado());
             ps.setString(7, c.getCodigoPostal());
-            ps.setDate(8, Date.valueOf(c.getFechaRegistro()));
+            ps.setDate(8, java.sql.Date.valueOf(c.getFechaRegistro()));
             ps.setString(9, c.getIdSucursal());
             ps.executeUpdate();
         }//try
@@ -27,7 +27,7 @@ public class ClienteDAOImpl implements ClienteDAO {
 
     @Override
     public void baja(String id) throws SQLException {
-        String sql = "DELETE FROM Cliente WHERE idCliente = ?";
+        String sql = "DELETE FROM cliente WHERE idCliente = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, id);
             ps.executeUpdate();
@@ -36,7 +36,7 @@ public class ClienteDAOImpl implements ClienteDAO {
 
     @Override
     public void cambio(Cliente c) throws SQLException {
-        String sql = "UPDATE Cliente SET nombre=?, apellido=?, calle=?, ciudad=?, estado=?, codigoPostal=?, fechaRegistro=?, idSucursal=? WHERE idCliente=?";
+        String sql = "UPDATE cliente SET nombre=?, apellido=?, calle=?, ciudad=?, estado=?, codigoPostal=?, fechaRegistro=?, idSucursal=? WHERE idCliente=?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, c.getNombre());
             ps.setString(2, c.getApellido());
@@ -44,7 +44,7 @@ public class ClienteDAOImpl implements ClienteDAO {
             ps.setString(4, c.getCiudad());
             ps.setString(5, c.getEstado());
             ps.setString(6, c.getCodigoPostal());
-            ps.setDate(7, Date.valueOf(c.getFechaRegistro()));
+            ps.setDate(7, java.sql.Date.valueOf(c.getFechaRegistro()));
             ps.setString(8, c.getIdSucursal());
             ps.setString(9, c.getIdCliente());
             ps.executeUpdate();
@@ -53,7 +53,7 @@ public class ClienteDAOImpl implements ClienteDAO {
 
     @Override
     public Cliente consulta(String id) throws SQLException {
-        String sql = "SELECT * FROM Cliente WHERE idCliente = ?";
+        String sql = "SELECT * FROM cliente WHERE idCliente = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, id);
             ResultSet rs = ps.executeQuery();
@@ -65,7 +65,7 @@ public class ClienteDAOImpl implements ClienteDAO {
     @Override
     public List<Cliente> consultaTodos() throws SQLException {
         List<Cliente> lista = new ArrayList<>();
-        String sql = "SELECT * FROM Cliente";
+        String sql = "SELECT * FROM cliente";
         try (PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) lista.add(mapear(rs));

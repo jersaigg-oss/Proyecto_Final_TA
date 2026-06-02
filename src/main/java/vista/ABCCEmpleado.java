@@ -1,7 +1,7 @@
 package vista;
 
-import controlador.EmpleadoDAO;
-import controlador.EmpleadoDAOImpl;
+import Controlador.EmpleadoDAO;
+import Controlador.EmpleadoDAOImpl;
 import modelo.Empleado;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

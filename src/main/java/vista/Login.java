@@ -12,7 +12,7 @@ public class Login extends JFrame {
     private JButton btnLogin;
 
     public Login() {
-        setTitle("Colecta de Universidad - Inicio de Sesión");
+        setTitle("Renta Video");
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         int width = (int) (screenSize.width * 0.8);
         int height = (int) (screenSize.height * 0.8);
@@ -39,7 +39,7 @@ public class Login extends JFrame {
         topPanel.setOpaque(false);
         topPanel.setLayout(new BoxLayout(topPanel, BoxLayout.Y_AXIS));
 
-        JLabel lblTitle = new JLabel("Colecta de Universidad", SwingConstants.CENTER);
+        JLabel lblTitle = new JLabel("Renta de Peliculas", SwingConstants.CENTER);
         lblTitle.setFont(new Font("Serif", Font.BOLD, 48));
         lblTitle.setForeground(new Color(25, 25, 112));
         lblTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -156,8 +156,8 @@ public class Login extends JFrame {
         String password = new String(txtPassword.getPassword());
 
         try {
-            Connection conexion = conexionBD.ConexionBD.getInstance().getConnection(); // Usar Singleton
-            String sentencia = "SELECT * FROM Usuarios WHERE usuario = ? AND password = ?";
+            Connection conexion = Conexion.ConexionBD.getInstance().getConnection(); // Usar Singleton
+            String sentencia = "SELECT * FROM usuario WHERE idUsuario = ? AND password = ?";
             PreparedStatement stmt = conexion.prepareStatement(sentencia);
             stmt.setString(1, usuario);
             stmt.setString(2, password);

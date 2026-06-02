@@ -1,7 +1,7 @@
 package vista;
 
-import controlador.VideoDAO;
-import controlador.VideoDAOImpl;
+import Controlador.VideoDAO;
+import Controlador.VideoDAOImpl;
 import modelo.Video;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

@@ -1,7 +1,7 @@
 package vista;
 
-import controlador.AlquilerDAO;
-import controlador.AlquilerDAOImpl;
+import Controlador.AlquilerDAO;
+import Controlador.AlquilerDAOImpl;
 import modelo.Alquiler;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

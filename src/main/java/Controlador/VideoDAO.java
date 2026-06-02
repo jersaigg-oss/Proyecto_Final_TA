@@ -1,4 +1,4 @@
-package controlador;
+package Controlador;
 import modelo.Video;
 import java.sql.SQLException;
 import java.util.List;

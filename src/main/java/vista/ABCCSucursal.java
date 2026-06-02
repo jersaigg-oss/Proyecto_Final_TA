@@ -1,7 +1,7 @@
 package vista;
 
-import controlador.SucursalDAO;
-import controlador.SucursalDAOImpl;
+import Controlador.SucursalDAO;
+import Controlador.SucursalDAOImpl;
 import modelo.Sucursal;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
