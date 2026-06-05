@@ -50,11 +50,11 @@ public class Login extends JFrame {
         // cargar la imagen
         JLabel lblImage = new JLabel();
         try {
-            ImageIcon mu = new ImageIcon(getClass().getResource("/imagenes/mu.png"));
-            if (mu.getImage() == null) {
+            ImageIcon cinta = new ImageIcon(getClass().getResource("/imagenes/cinta.png"));
+            if (cinta.getImage() == null) {
                 throw new Exception("la imagen no se pudo cargar");
             }//if
-            Image scaledImage = mu.getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH);
+            Image scaledImage = cinta.getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH);
             lblImage.setIcon(new ImageIcon(scaledImage));
         } catch (Exception e) {
             System.err.println("error al cargar la imagen: " + e.getMessage());
@@ -147,9 +147,9 @@ public class Login extends JFrame {
 
     }//Login
 
-    // L O G I N
-    //User: nicol
-    //Contraseña: 29091998
+    // LOGIN
+    //User: jersa
+    //contraseña: Covenant117
 
     private void validarLogin() {
         String usuario = txtUsuario.getText();
@@ -164,7 +164,7 @@ public class Login extends JFrame {
             ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
-                JOptionPane.showMessageDialog(this, "¡Bienvenidx a Colecta de Universidad!");
+                JOptionPane.showMessageDialog(this, "¡Bienvenido a renta de peliculas!");
                 new MainScreen().setVisible(true);
                 dispose();
 

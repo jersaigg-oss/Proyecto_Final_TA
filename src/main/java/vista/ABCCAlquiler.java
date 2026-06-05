@@ -33,6 +33,8 @@ public class ABCCAlquiler extends JInternalFrame {
             }
         };
 
+
+
         JPanel campos = new JPanel(new GridBagLayout());
         campos.setOpaque(false);
         campos.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));

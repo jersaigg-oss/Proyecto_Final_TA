@@ -26,7 +26,7 @@ public class MainScreen extends JFrame {
                         "copias (videos), clientes y alquileres desde el menú superior."
         );
         infoText.setFont(new Font("Times New Roman", Font.ITALIC, 22));
-        infoText.setForeground(new Color(25, 25, 112));
+        infoText.setForeground(new Color(40, 40, 120));
         infoText.setWrapStyleWord(true);
         infoText.setLineWrap(true);
         infoText.setEditable(false);

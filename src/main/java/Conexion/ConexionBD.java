@@ -18,8 +18,8 @@ public class ConexionBD {
             // Carga del driver de MySQL.
             Class.forName("com.mysql.cj.jdbc.Driver");  //aqui se hizo la correccion
 
-            // URL de conexión a la base de datos
-            String URL = "jdbc:mysql://127.0.0.1:3306/VideoRent?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&useAffectedRows=true&auth-plugin=mysql_native_password";
+            // URL de conexión a la base de datos ''' String URL = "jdbc:mysql://127.0.0.1:3306/VideoRent?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&useAffectedRows=true&auth-plugin=mysql_native_password";
+            String URL = "jdbc:mysql://127.0.0.1:3306/Videos_Bd?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&useAffectedRows=true&auth-plugin=mysql_native_password";
 
             // establecer conexión (usuario y contraseña de MySQL)
             conexion = DriverManager.getConnection(URL, "root", "Covenant117");

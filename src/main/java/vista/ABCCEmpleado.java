@@ -8,6 +8,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
+
 public class ABCCEmpleado extends JInternalFrame {
     private JTextField txtId, txtNombre, txtIdSucursal, txtSalario;
     private JComboBox<String> comboCategoria;
@@ -41,6 +42,7 @@ public class ABCCEmpleado extends JInternalFrame {
 
         txtId=new JTextField(10); txtNombre=new JTextField(20);
         txtSalario=new JTextField(10); txtIdSucursal=new JTextField(10);
+
         comboCategoria = new JComboBox<>(new String[]{"Gerente","Cajero","Asistente","Supervisor","Otro"});
         chkGerente = new JCheckBox("Es Gerente");
 
